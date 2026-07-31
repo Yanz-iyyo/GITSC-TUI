@@ -1,0 +1,392 @@
+{
+  "project_name": "GitHub Scraper TUI",
+  "project_description": "A fast, lightweight, and beautiful Terminal User Interface (TUI) for browsing, searching, and managing GitHub repositories directly from the terminal. Built entirely with Python and curses.",
+  "current_stack": {
+    "language": "Python 3.x",
+    "dependencies": "Standard library only (curses, urllib, subprocess, datetime)",
+    "ui_framework": "curses (Termux/TUI)"
+  },
+  "upgrade_mission": {
+    "objective": "Upgrade the GitHub Scraper TUI with a more polished UI, advanced features, and complex functionality while maintaining performance and terminal compatibility.",
+    "scope": "UI enhancements, feature expansion, code architecture improvements, and user experience refinements."
+  },
+  "ui_upgrades": {
+    "modern_curses_interface": {
+      "enhanced_color_scheme": {
+        "description": "Implement a modern, cohesive color palette using curses color pairs.",
+        "palette": [
+          { "pair": 1, "fg": "COLOR_GREEN", "bg": "-1", "usage": "Success messages, secondary text" },
+          { "pair": 2, "fg": "COLOR_WHITE", "bg": "COLOR_BLUE", "usage": "Selected item highlight" },
+          { "pair": 3, "fg": "COLOR_CYAN", "bg": "-1", "usage": "Primary frames, titles, borders" },
+          { "pair": 4, "fg": "COLOR_YELLOW", "bg": "-1", "usage": "Info labels, warnings" },
+          { "pair": 5, "fg": "COLOR_RED", "bg": "-1", "usage": "Error alerts, critical messages" },
+          { "pair": 6, "fg": "COLOR_MAGENTA", "bg": "-1", "usage": "Instructions, key bindings" },
+          { "pair": 7, "fg": "COLOR_WHITE", "bg": "COLOR_BLACK", "usage": "Headers and bold accents" }
+        ]
+      },
+      "smooth_scrolling": {
+        "description": "Implement smooth scrolling for the repository list and detail view with visual scroll indicators.",
+        "features": [
+          "Dynamic viewport calculation based on terminal size",
+          "Half-page scroll on PgUp/PgDown",
+          "Visual scroll bar indicator on the right edge",
+          "Smooth transitions between list items"
+        ]
+      },
+      "animated_transitions": {
+        "description": "Add subtle animations and transitions for UI state changes.",
+        "animations": [
+          "Fade-in effect for detail cards",
+          "Pulse effect for loading indicators",
+          "Smooth cursor movement highlighting"
+        ]
+      },
+      "responsive_layout": {
+        "description": "Improve dynamic layout adaptation for different terminal sizes.",
+        "breakpoints": {
+          "large": "width >= 100, height >= 30",
+          "medium": "width >= 60, height >= 20",
+          "small": "width < 60, height < 20"
+        },
+        "adaptive_elements": [
+          "Logo ASCII art scaling",
+          "Panel width adjustment",
+          "Control hints density"
+        ]
+      }
+    },
+    "advanced_ui_components": {
+      "tabular_data_view": {
+        "description": "Display repository metadata in a structured table format with aligned columns.",
+        "columns": ["Name", "Stars", "Forks", "Language", "Updated"],
+        "sortable": true,
+        "resizable_columns": true
+      },
+      "progress_indicators": {
+        "description": "Visual feedback for API requests and cloning operations.",
+        "types": ["spinner", "progress bar", "percentage counter"]
+      },
+      "multi_panel_layout": {
+        "description": "Split-screen interface with side panels for navigation and details.",
+        "panels": {
+          "sidebar": "Navigation tree (Trending, Search, Favorites, History)",
+          "main": "Repository list",
+          "detail": "Repository details/preview"
+        }
+      },
+      "status_bar_enhancements": {
+        "description": "Rich status bar with system info, connection status, and quick stats.",
+        "elements": [
+          "GitHub API rate limit remaining (with color indicator)",
+          "Network connection status",
+          "Current mode and filter",
+          "Item count and pagination",
+          "System time and load"
+        ]
+      }
+    }
+  },
+  "new_features": {
+    "favorites_system": {
+      "description": "Allow users to bookmark and save favorite repositories locally.",
+      "storage": "JSON file (~/.gitsc_tui/favorites.json)",
+      "operations": ["add", "remove", "list", "export"],
+      "ui": "Dedicated favorites view with search and filter"
+    },
+    "view_history": {
+      "description": "Track and display recently viewed repositories with timestamps.",
+      "storage": "JSON file (~/.gitsc_tui/history.json)",
+      "features": ["last viewed", "view count", "clear history"]
+    },
+    "advanced_search_filters": {
+      "description": "Enhanced search with multiple filters and operators.",
+      "filters": [
+        "language:python",
+        "stars:>1000",
+        "forks:>500",
+        "created:>2024-01-01",
+        "topic:machine-learning",
+        "user:torvalds"
+      ],
+      "operators": ["AND", "OR", "NOT"],
+      "save_search": true
+    },
+    "repository_actions": {
+      "description": "Extended actions beyond cloning.",
+      "actions": [
+        {
+          "key": "O",
+          "action": "open_in_browser",
+          "description": "Open repository URL in default browser"
+        },
+        {
+          "key": "W",
+          "action": "open_web",
+          "description": "Open repository website if available"
+        },
+        {
+          "key": "I",
+          "action": "copy_info",
+          "description": "Copy repository info to clipboard"
+        },
+        {
+          "key": "F",
+          "action": "toggle_favorite",
+          "description": "Add/remove from favorites"
+        },
+        {
+          "key": "R",
+          "action": "refresh",
+          "description": "Force refresh current view"
+        }
+      ]
+    },
+    "user_profile_view": {
+      "description": "Enhanced user profile display with avatar, bio, and stats.",
+      "data": [
+        "avatar_url (display as ASCII or text-based avatar)",
+        "bio",
+        "location",
+        "blog/website",
+        "public_repos count",
+        "followers/following",
+        "account creation date"
+      ]
+    },
+    "repository_compare": {
+      "description": "Compare multiple repositories side by side.",
+      "features": [
+        "Select 2-3 repositories for comparison",
+        "Compare stars, forks, language, size",
+        "Export comparison as text table"
+      ]
+    },
+    "trending_analytics": {
+      "description": "Show trending statistics and patterns.",
+      "metrics": [
+        "Top languages trending",
+        "Average stars growth",
+        "Most forked repositories",
+        "Topic distribution"
+      ]
+    },
+    "theme_system": {
+      "description": "Multiple color themes for the TUI.",
+      "themes": [
+        { "name": "Cyberpunk", "primary": "magenta", "secondary": "cyan", "bg": "black" },
+        { "name": "Forest", "primary": "green", "secondary": "yellow", "bg": "black" },
+        { "name": "Ocean", "primary": "blue", "secondary": "white", "bg": "black" },
+        { "name": "Monokai", "primary": "orange", "secondary": "green", "bg": "black" }
+      ],
+      "persistence": "Save theme preference to config file"
+    },
+    "keybinding_customization": {
+      "description": "Allow users to customize key bindings.",
+      "storage": "JSON config file",
+      "default_bindings": {
+        "navigate_up": "KEY_UP",
+        "navigate_down": "KEY_DOWN",
+        "select": "ENTER",
+        "clone": "c",
+        "search": "s",
+        "trending": "t",
+        "favorite": "f",
+        "open_browser": "o",
+        "refresh": "r",
+        "quit": "q"
+      }
+    }
+  },
+  "code_quality_improvements": {
+    "architecture_refactoring": {
+      "description": "Refactor codebase into cleaner, more maintainable architecture.",
+      "structure": {
+        "main.py": "Application entry point and main event loop",
+        "ui/": {
+          "__init__.py": "UI module initialization",
+          "components.py": "Reusable UI components (buttons, inputs, panels)",
+          "screens.py": "Screen renderers (menu, detail, search, settings)",
+          "theme.py": "Theme and color management",
+          "utils.py": "UI helper functions"
+        },
+        "api/": {
+          "__init__.py": "API module initialization",
+          "client.py": "GitHub API client with request handling",
+          "models.py": "Data models for repositories, users",
+          "cache.py": "Response caching mechanism"
+        },
+        "core/": {
+          "__init__.py": "Core module initialization",
+          "state.py": "Application state management",
+          "favorites.py": "Favorites and history management",
+          "config.py": "Configuration and keybinding management",
+          "search.py": "Search query builder and parser"
+        },
+        "utils/": {
+          "__init__.py": "Utils module initialization",
+          "formatters.py": "Text formatting and display utilities",
+          "validators.py": "Input validation helpers",
+          "helpers.py": "General utility functions"
+        }
+      }
+    },
+    "error_handling": {
+      "description": "Comprehensive error handling and user-friendly error messages.",
+      "features": [
+        "Structured exception handling with specific error types",
+        "User-friendly error messages in Indonesian and English",
+        "Retry mechanism for transient failures",
+        "Graceful degradation on API errors",
+        "Detailed error logging to file"
+      ]
+    },
+    "logging_system": {
+      "description": "Add structured logging for debugging and analytics.",
+      "levels": ["DEBUG", "INFO", "WARNING", "ERROR"],
+      "outputs": ["console (TUI overlay)", "file (~/.gitsc_tui/logs/)"],
+      "rotate_logs": true
+    },
+    "testing": {
+      "description": "Add unit and integration tests.",
+      "frameworks": ["unittest", "pytest"],
+      "coverage_target": "80%",
+      "test_files": [
+        "tests/test_api.py",
+        "tests/test_ui.py",
+        "tests/test_models.py",
+        "tests/test_search.py"
+      ]
+    },
+    "caching_layer": {
+      "description": "Implement intelligent caching to reduce API calls.",
+      "cache_types": {
+        "memory": "In-memory cache for current session",
+        "disk": "Persistent disk cache with TTL",
+        "search_results": "Cache search results for 5 minutes",
+        "user_profiles": "Cache user profiles for 1 hour"
+      }
+    }
+  },
+  "performance_optimizations": {
+    "lazy_loading": {
+      "description": "Implement lazy loading for repository details.",
+      "features": [
+        "Load only visible items in the list",
+        "Async-like data loading patterns",
+        "Background prefetching of next page"
+      ]
+    },
+    "data_compression": {
+      "description": "Optimize data storage and transmission.",
+      "techniques": [
+        "Compress cached responses",
+        "Minimize redundant API calls",
+        "Optimize string operations"
+      ]
+    }
+  },
+  "terminal_compatibility": {
+    "supported_terminals": [
+      "GNOME Terminal",
+      "Alacritty",
+      "Kitty",
+      "iTerm2",
+      "Windows Terminal",
+      "Termux (Android)"
+    ],
+    "fallback_modes": {
+      "no_color": "Strip ANSI colors for basic terminals",
+      "wide_support": "Adapt layout for narrow terminals",
+      "slow_terminal": "Reduce refresh rate and animations"
+    }
+  },
+  "configuration_file": {
+    "path": "~/.gitsc_tui/config.json",
+    "defaults": {
+      "theme": "default",
+      "items_per_page": 10,
+      "auto_clone_dir": "~/repos",
+      "language": "id",
+      "show_avatars": true,
+      "enable_animations": true,
+      "cache_ttl": 300,
+      "keybindings": {}
+    }
+  },
+  "implementation_guidelines": {
+    "coding_standards": {
+      "style": "PEP 8",
+      "type_hints": "Required for all function signatures",
+      "docstrings": "Google-style docstrings",
+      "error_handling": "Explicit exception handling, no bare except"
+    },
+    "backward_compatibility": {
+      "description": "Maintain compatibility with existing user workflows.",
+      "requirements": [
+        "Preserve all existing keyboard shortcuts",
+        "Maintain existing command-line interface",
+        "Support legacy config migration"
+      ]
+    },
+    "incremental_upgrades": {
+      "description": "Implement upgrades in phases to avoid breaking changes.",
+      "phases": [
+        "Phase 1: UI polish and bug fixes",
+        "Phase 2: Core feature additions (favorites, history)",
+        "Phase 3: Advanced features (themes, search filters)",
+        "Phase 4: Architecture refactoring"
+      ]
+    }
+  },
+  "user_experience_enhancements": {
+    "onboarding": {
+      "description": "First-run experience and help system.",
+      "features": [
+        "Welcome screen with app introduction",
+        "Interactive tutorial mode",
+        "Context-sensitive help (press ? for help)"
+      ]
+    },
+    "context_menus": {
+      "description": "Right-click or hotkey-activated context menus.",
+      "menu_items": [
+        "Copy URL",
+        "Open in browser",
+        "Clone",
+        "Add to favorites",
+        "Share repository"
+      ]
+    },
+    "notifications": {
+      "description": "Non-intrusive notification system within the TUI.",
+      "types": ["success", "error", "warning", "info"],
+      "features": ["auto-dismiss", "stacking", "persistent on request"]
+    }
+  },
+  "extension_points": {
+    "plugin_system": {
+      "description": "Allow community extensions and plugins.",
+      "capabilities": [
+        "Custom data source providers",
+        "Custom actions on repositories",
+        "Custom display formats",
+        "Custom key bindings"
+      ]
+    }
+  },
+  "deliverables": [
+    "Modernized UI with smooth animations and better color scheme",
+    "Favorites and history management system",
+    "Advanced search with filters and saved searches",
+    "Theme system with multiple color schemes",
+    "Customizable key bindings",
+    "Repository comparison feature",
+    "Trending analytics dashboard",
+    "Improved error handling and logging",
+    "Caching layer for better performance",
+    "Comprehensive test suite",
+    "Modular code architecture",
+    "Configuration file management",
+    "Documentation updates"
+  ]
+}
